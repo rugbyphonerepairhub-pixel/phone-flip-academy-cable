@@ -1,0 +1,30 @@
+{
+  "name": "phone-flip-academy-cable",
+  "productName": "Phone Flip Academy Cable",
+  "version": "1.0.0",
+  "description": "Reads an iPhone over the cable and adds it to a Phone Flip Academy test report.",
+  "main": "main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist:mac": "electron-builder --mac dmg --x64 --arm64 --publish never",
+    "dist:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "appium-ios-device": "^3.1.26"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "uk.co.phoneflipacademy.cable",
+    "productName": "Phone Flip Academy Cable",
+    "files": ["main.js", "preload.js", "reader.js", "link.js", "ui/**", "package.json"],
+    "mac": { "category": "public.app-category.utilities", "identity": null, "artifactName": "PhoneFlipAcademyCable-mac-${arch}.${ext}" },
+    "win": { "artifactName": "PhoneFlipAcademyCable-windows.${ext}" },
+    "nsis": { "oneClick": true, "perMachine": false }
+  }
+}

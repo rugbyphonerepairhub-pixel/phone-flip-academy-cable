@@ -1,0 +1,55 @@
+name: Build and release
+
+# Push a tag like v1.0.0 to build the Mac and Windows installers and publish them under Releases.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, script: "dist:mac", name: mac }
+          - { os: windows-latest, script: "dist:win", name: windows }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run ${{ matrix.script }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            dist/*.dmg
+            dist/*.exe
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+          make_latest: true
+          body: |
+            **Mac:** download `PhoneFlipAcademyCable-mac-arm64.dmg` for Macs with Apple chips (M1 and later), or `PhoneFlipAcademyCable-mac-x64.dmg` for older Intel Macs.
+            **Windows:** download `PhoneFlipAcademyCable-windows.exe`. You also need Apple's "Apple Devices" app from the Microsoft Store (or iTunes).
+
+            The app isn't signed by Apple or Microsoft, so the first time:
+            - Mac: open it, then go to System Settings > Privacy & Security and press **Open Anyway**.
+            - Windows: press **More info** then **Run anyway**.

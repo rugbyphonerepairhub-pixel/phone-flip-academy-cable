@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+<title>Phone Flip Academy Cable</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span class="logo">PFA</span><div><h1>Phone Flip Academy Cable</h1><p>Reads an iPhone over the cable and adds it to its test report.</p></div></header>
+<main>
+  <section class="card">
+    <h2><span class="n">1</span>Paste the test link</h2>
+    <p class="muted">On the website, open the phone's test and press <b>Copy test link</b>.</p>
+    <input id="link" type="url" placeholder="https://…/test/…" autocomplete="off" spellcheck="false">
+    <p id="linkMsg" class="msg"></p>
+  </section>
+  <section class="card">
+    <h2><span class="n">2</span>Plug in the iPhone</h2>
+    <p class="muted">Use a data cable. Unlock the iPhone and tap <b>Trust</b>, then enter its passcode.</p>
+    <ul id="devices" class="devices"><li class="muted">Looking for an iPhone…</li></ul>
+    <p id="devMsg" class="msg"></p>
+  </section>
+  <section class="card">
+    <h2><span class="n">3</span>Read it</h2>
+    <p class="muted">Battery health and cycles, IMEI, storage, model, serial number, Find My and activation. Takes about 10 seconds.</p>
+    <button id="go" disabled>Read the iPhone</button>
+    <p id="status" class="msg"></p>
+    <ul id="results" class="results"></ul>
+  </section>
+</main>
+<script src="ui.js"></script>
+</body>
+</html>

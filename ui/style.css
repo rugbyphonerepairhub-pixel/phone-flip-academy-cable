@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; background: #f4f3ef; color: #101216; }
+header { display: flex; gap: 12px; align-items: center; padding: 18px 20px; background: #101216; color: #fff; }
+header h1 { margin: 0; font-size: 17px; }
+header p { margin: 2px 0 0; font-size: 13px; color: #ffffffa8; }
+.logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #2453e6; font-weight: 800; font-size: 13px; }
+main { padding: 16px; display: grid; gap: 12px; }
+.card { background: #fff; border: 1px solid #e3e1da; border-radius: 14px; padding: 16px; }
+h2 { margin: 0 0 4px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.n { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #101216; color: #fff; font-size: 12px; }
+.muted { color: #5f6168; margin: 0 0 10px; font-size: 14px; }
+input { width: 100%; padding: 10px 12px; border: 1px solid #d6d4cc; border-radius: 10px; font: inherit; font-size: 13px; }
+input:focus { outline: 2px solid #2453e6; border-color: transparent; }
+button { width: 100%; padding: 12px; border: 0; border-radius: 10px; background: #2453e6; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { background: #b9bcc6; cursor: default; }
+.msg { margin: 8px 0 0; font-size: 13px; min-height: 1em; }
+.msg.err { color: #b42318; } .msg.ok { color: #157f3d; }
+.devices, .results { list-style: none; margin: 0; padding: 0; }
+.devices li { padding: 10px 12px; border: 1px solid #e3e1da; border-radius: 10px; margin-bottom: 6px; cursor: pointer; }
+.devices li.sel { border-color: #2453e6; background: #eef2fd; font-weight: 600; }
+.results li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eeece6; font-size: 14px; }
+.results small { display: block; color: #5f6168; }
+.tag { flex: none; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; height: fit-content; }
+.pass { background: #e7f6ec; color: #157f3d; } .fail { background: #fdecea; color: #b42318; } .info { background: #f0efea; color: #5f6168; }
